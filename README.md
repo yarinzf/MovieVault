@@ -317,4 +317,4 @@ The project is considered feature complete for version 1.0. Future enhancements 
 
 Software Engineering Student
 
-- GitHub: [github.com/\<my-github\>](https://github.com/<my-github>)
+- GitHub: [github.com/yarinzf](https://github.com/yarinzf)
