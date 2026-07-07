@@ -45,8 +45,7 @@ export default function ActivityView() {
   const activityLoading = useAppSelector(selectActivityLoading);
   const activityError  = useAppSelector(selectActivityError);
 
-  // Timeline is already newest-first from the API; reverse for chronological display
-  const timeline = [...activity].reverse();
+  const timeline = activity;
 
   return (
     <div className="page">
