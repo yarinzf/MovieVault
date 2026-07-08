@@ -23,6 +23,21 @@ async function findOwned(
   return movie;
 }
 
+// Watching a movie sets a historical "watched on" date. It should only ever
+// be filled in automatically — never overwritten or cleared automatically —
+// so it's only set here when the movie is becoming "watched" and has no date yet.
+function isEmpty(value: unknown): boolean {
+  return value === undefined || value === null || value === '';
+}
+
+function shouldAutoSetWatchedAt(
+  nextStatus: unknown,
+  incomingWatchedAt: unknown,
+  existingWatchedAt: unknown,
+): boolean {
+  return nextStatus === 'watched' && isEmpty(incomingWatchedAt) && isEmpty(existingWatchedAt);
+}
+
 // ── Route handlers ─────────────────────────────────────────────
 
 export async function listMovies(req: Request, res: Response) {
@@ -36,7 +51,11 @@ export async function getMovie(req: Request, res: Response) {
 }
 
 export async function createMovie(req: Request, res: Response) {
-  const movie = await Movie.create({ ...req.body, owner: req.userId });
+  const body = { ...(req.body as Record<string, unknown>) };
+  if (shouldAutoSetWatchedAt(body.status, body.watchedAt, undefined)) {
+    body.watchedAt = new Date();
+  }
+  const movie = await Movie.create({ ...body, owner: req.userId });
   res.status(201).json(movie);
 }
 
@@ -53,6 +72,11 @@ export async function updateMovie(req: Request, res: Response) {
 
   // Strip server-managed fields so the client can never change ownership.
   const { owner: _o, _id: _i, ...safeBody } = req.body as Record<string, unknown>;
+
+  const nextStatus = (safeBody.status as string | undefined) ?? movie.status;
+  if (shouldAutoSetWatchedAt(nextStatus, safeBody.watchedAt, movie.watchedAt)) {
+    safeBody.watchedAt = new Date();
+  }
 
   const setFields:   Record<string, unknown> = {};
   const unsetFields: Record<string, ''>      = {};
