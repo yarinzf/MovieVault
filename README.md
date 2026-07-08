@@ -138,28 +138,33 @@ MovieVault lets each authenticated user maintain a private movie library. Add fi
 
 ## Screenshots
 
-> Place your own screenshots in `docs/screenshots/` after running the app.
-
-### Login / Register
+### Login
 ![Login](docs/screenshots/login.png)
+Login — sign in or register, with JWT-based sessions that persist across reloads.
 
 ### Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
+Dashboard — overall application metrics, Redux-powered statistics, and collection overview.
 
 ### Movie Library
 ![Movie Library](docs/screenshots/library.png)
+Movie Library — full CRUD interface with filtering, sorting, favorites, watch status, and TMDB integration.
 
 ### TMDB Discovery
 ![TMDB Discovery](docs/screenshots/discovery.png)
+TMDB Discovery — search the TMDB catalog and add films to your library with auto-filled metadata.
 
 ### Analytics
 ![Analytics](docs/screenshots/analytics.png)
+Analytics — live charts generated from Redux state, covering genres, decades, directors, and ratings.
 
 ### Activity Log
 ![Activity Log](docs/screenshots/activity.png)
+Activity Log — persistent audit trail of every library action, tied to your account.
 
 ### Settings
 ![Settings](docs/screenshots/settings.png)
+Settings — authentication details, system status, and technical overview.
 
 ---
 
